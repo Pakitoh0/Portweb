@@ -294,6 +294,56 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'vita',
+    name: 'vita',
+    kind: 'hack',
+    tags: ['React', 'Three.js', 'FastAPI', 'Hackathon'],
+    repo: 'https://github.com/TheBuilders1/Vita',
+    image: 'projects/vita.jpg',
+    summary: {
+      es: 'Gestión del hogar en un edificio 3D que se recorre con el dedo: comidas, colegio, salud, cuentas y planes, privada y sin conexión. Hecha para el hackathon de Talent Land.',
+      en: 'Home management in a 3D building you explore with your finger: meals, school, health, money and plans, private and offline. Built for the Talent Land hackathon.',
+    },
+    problem: {
+      es: 'La información de una casa vive repartida: la cita en un papel, la garantía en un cajón, la medicación en la cabeza de alguien. Y muchas apps de organización no están pensadas para personas de más de 40 años ni para hogares con edades y necesidades distintas.',
+      en: "A household's information is scattered: the appointment on a piece of paper, the warranty in a drawer, the medication in someone's head. And most organising apps aren't designed for people over 40 or for homes with different ages and needs.",
+    },
+    solution: {
+      es: [
+        'Un edificio isométrico en 3D (React Three Fiber) con cinco plantas: cocina, estudio, cuidados, despacho y salón, cada una con sus habitaciones y avisos, y una alternativa en 2D accesible.',
+        'Todo se guarda en el navegador (IndexedDB): funciona sin conexión, se instala como app, con perfiles y permisos por persona, papelera, búsqueda y copias de seguridad con contraseña.',
+        'Backend de demostración con FastAPI, PostgreSQL y agentes de OpenClaw que conversan por voz, leen facturas y documentos y consultan Google Calendar en solo lectura; la API valida todo lo que devuelve la IA.',
+        'Mi parte: casi todo el frontend (edificio, chat con voz, informes, alta guiada, uso sin conexión), la lectura de documentos, el pipeline de despliegue con 11 controles y la web del pitch.',
+      ],
+      en: [
+        'An isometric 3D building (React Three Fiber) with five floors: kitchen, study, care, office and living room, each with its rooms and alerts, plus an accessible 2D alternative.',
+        'Everything is stored in the browser (IndexedDB): it works offline, installs as an app, with per-person profiles and permissions, trash, search and password-protected backups.',
+        'Demo backend with FastAPI, PostgreSQL and OpenClaw agents that talk by voice, read bills and documents and query Google Calendar read-only; the API validates everything the AI returns.',
+        'My part: most of the frontend (building, voice chat, reports, guided sign-up, offline use), document reading, the deployment pipeline with 11 checks and the pitch website.',
+      ],
+    },
+    stack: [
+      'React 19 + TypeScript',
+      'Three.js / React Three Fiber',
+      'Dexie (IndexedDB)',
+      'FastAPI + PostgreSQL',
+      'OpenClaw',
+      'Playwright + axe',
+    ],
+    learned: {
+      es: [
+        'Diseñar para personas mayores: letra grande, botones amplios, lenguaje llano y pruebas de accesibilidad WCAG 2.2 AA.',
+        'Tratar la IA como tráfico no confiable: la API comprueba cada resultado y una persona confirma antes de guardar.',
+        'Que una delegación entre agentes que espera en otro turno no puede contestar a una petición HTTP síncrona.',
+      ],
+      en: [
+        'Designing for older people: large text, big buttons, plain language and WCAG 2.2 AA accessibility tests.',
+        'Treating AI as untrusted traffic: the API checks every result and a person confirms before saving.',
+        'That a hand-off between agents that waits for a later turn cannot answer a synchronous HTTP request.',
+      ],
+    },
+  },
+  {
     slug: 'omatab',
     name: 'omatab',
     kind: 'dev',
