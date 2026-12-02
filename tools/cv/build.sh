@@ -24,5 +24,9 @@ tectonic -o "$out" tools/cv/cv-es.tex
 mv "$out/cv-es.pdf" "$out/$nombre.pdf"
 rm -f tools/cv/datos.tex
 # Páginas en SVG (vectorial, nítido a cualquier zoom) para la vista previa de la web (sin el visor nativo, que parpadea al cargar)
-[[ "$out" == public/cv ]] && for n in 1 2; do pdftocairo -svg -f $n -l $n "$out/$nombre.pdf" "$out/cv-es-$n.svg"; done
+[[ "$out" == public/cv ]] && for n in 1 2; do
+  pdftocairo -svg -f $n -l $n "$out/$nombre.pdf" "$out/cv-es-$n.svg"
+  # Minificado: menos decimales y sin espacios sobrantes (de 420 a 280 KB)
+  perl -0pi -e 's/(\d+\.\d{2})\d+/$1/g; s/ fill-opacity="1"//g; s/rgb\(0%, 0%, 0%\)/#000/g; s/<\/g>\n<g fill="#000">\n//g; s/>\n</></g; s/\n//g; s/([MLCZ]) /$1/g; s/ ([MLCZ])/$1/g; s/ -/-/g' "$out/cv-es-$n.svg"
+done
 echo "→ $out/$nombre.pdf"

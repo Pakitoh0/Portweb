@@ -12,6 +12,7 @@ const BUDGET = {
   cssTotal: 80, // todo el CSS
   htmlPage: 80, // cada página HTML
   image: 200, // cada imagen (png, jpg, webp, avif, svg)
+  cvSvg: 300, // SVG del CV (cv/): vectoriales, ~56 KB con gzip en red
   font: 40, // cada fichero de fuente
 };
 
@@ -44,7 +45,8 @@ const limits = [
 ];
 for (const [exts, max, what] of limits) {
   for (const f of files.filter((x) => exts.includes(x.ext))) {
-    if (f.kb > max) errors.push(`${what} ${f.path}: ${fmt(f.kb)} > ${max} KB`);
+    const limit = f.path.startsWith('cv/') && f.ext === '.svg' ? BUDGET.cvSvg : max;
+    if (f.kb > limit) errors.push(`${what} ${f.path}: ${fmt(f.kb)} > ${limit} KB`);
   }
 }
 
