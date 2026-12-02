@@ -47,21 +47,17 @@ const pdf = `${import.meta.env.BASE_URL}cv/Francisco-Barbero-cv-es.pdf`;
         </a>
       </p>
 
-      <div class="cv-doc mt-6 overflow-hidden rounded-lg border border-overlay bg-white">
-        <object
-          data={`${pdf}#view=FitH`}
-          type="application/pdf"
-          class="block h-[75vh] w-full"
-          title="Vista previa del CV en PDF"
-        >
-          <p class="p-6 text-sm text-base">
-            Tu navegador no muestra PDF incrustados.
-            <a class="underline" href={pdf}>
-              Ábrelo o descárgalo aquí
-            </a>
-            .
-          </p>
-        </object>
+      <div class="cv-doc mt-6 max-h-[75vh] overflow-y-auto rounded-lg border border-overlay bg-white">
+        {[1, 2].map((n) => (
+          <img
+            src={`${import.meta.env.BASE_URL}cv/cv-es-${n}.svg`}
+            alt={`Currículum, página ${n} de 2`}
+            width="595"
+            height="842"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        ))}
       </div>
     </Window>
   </section>

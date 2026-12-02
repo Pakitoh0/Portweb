@@ -23,4 +23,6 @@ mkdir -p "$out"
 tectonic -o "$out" tools/cv/cv-es.tex
 mv "$out/cv-es.pdf" "$out/$nombre.pdf"
 rm -f tools/cv/datos.tex
+# Páginas en SVG (vectorial, nítido a cualquier zoom) para la vista previa de la web (sin el visor nativo, que parpadea al cargar)
+[[ "$out" == public/cv ]] && for n in 1 2; do pdftocairo -svg -f $n -l $n "$out/$nombre.pdf" "$out/cv-es-$n.svg"; done
 echo "→ $out/$nombre.pdf"
