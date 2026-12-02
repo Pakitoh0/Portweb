@@ -1,6 +1,6 @@
 ---
 // Barra superior estilo waybar: workspaces = secciones, más terminal, tema e idioma
-import { ui, homePath, notesPath, type Lang } from '../i18n';
+import { ui, homePath, type Lang } from '../i18n';
 import { getNotes } from '../lib/notes';
 import { families, familyLabels, modes } from '../lib/prefs';
 
@@ -11,10 +11,19 @@ interface Props {
 const { lang, alternateHref } = Astro.props;
 const t = ui[lang];
 const home = homePath(lang);
-const ids = ['inicio', 'sobre-mi', 'experiencia', 'proyectos', 'herramientas', 'contacto'] as const;
 const otherLang = lang === 'es' ? 'en' : 'es';
-// Workspace extra de notas, solo si hay alguna publicada
+// La sección de notas solo existe si hay alguna publicada; contacto siempre es la última
 const hasNotes = (await getNotes(lang)).length > 0;
+const ids = [
+  'inicio',
+  'sobre-mi',
+  'experiencia',
+  'proyectos',
+  'herramientas',
+  ...(hasNotes ? (['notas'] as const) : []),
+  'contacto',
+] as const;
+const label = (id: (typeof ids)[number]) => (id === 'notas' ? t.notes : t.workspaces[id]);
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 px-3 pt-2">
@@ -31,22 +40,10 @@ const hasNotes = (await getNotes(lang)).length > 0;
             class="ws block whitespace-nowrap rounded-md px-2 py-0.5 text-subtle transition hover:bg-overlay hover:text-text"
           >
             <span class="ws-n text-mauve">{i + 1}</span>
-            <span class="hidden lg:inline">:{t.workspaces[id]}</span>
+            <span class="hidden lg:inline">:{label(id)}</span>
           </a>
         </li>
       ))}
-      {hasNotes && (
-        <li>
-          <a
-            href={notesPath(lang)}
-            data-ws="notas"
-            class="ws block whitespace-nowrap rounded-md px-2 py-0.5 text-subtle transition hover:bg-overlay hover:text-text"
-          >
-            <span class="ws-n text-mauve">{ids.length + 1}</span>
-            <span class="hidden lg:inline">:{t.notes}</span>
-          </a>
-        </li>
-      )}
     </ul>
     <div class="flex shrink-0 items-center gap-2 text-subtle sm:gap-3">
       <button

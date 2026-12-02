@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Uso: tools/cv/build.sh            -> versión pública (sin datos personales) en public/cv/
+#      tools/cv/build.sh privado    -> con los datos de .env, en tools/cv/privado/ (ignorado por git)
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+nombre=Francisco-Barbero-cv-es
+esc() { sed 's/%/\\%/g'; } # único carácter especial de LaTeX que esperamos en estos valores
+
+if [[ "${1:-}" == privado ]]; then
+  [[ -f tools/cv/.env ]] || { echo "Falta .env (copia tools/cv/.env.example a tools/cv/.env)" >&2; exit 1; }
+  set -a; source tools/cv/.env; set +a
+  : "${CV_TELEFONO:?} ${CV_EMAIL:?}"
+  out=tools/cv/privado
+  {
+    printf '\\newcommand{\\cvcontacto}{ \\quad|\\quad %s \\quad|\\quad %s}\n' "$CV_TELEFONO" "$CV_EMAIL"
+    printf '\\newcommand{\\cvextra}{%s}\n' "${CV_EXTRA:+\\item $(printf %s "$CV_EXTRA" | esc)}"
+  } > tools/cv/datos.tex
+else
+  out=public/cv
+  printf '\\newcommand{\\cvcontacto}{}\n\\newcommand{\\cvextra}{}\n' > tools/cv/datos.tex
+fi
+mkdir -p "$out"
+tectonic -o "$out" tools/cv/cv-es.tex
+mv "$out/cv-es.pdf" "$out/$nombre.pdf"
+rm -f tools/cv/datos.tex
+echo "→ $out/$nombre.pdf"

@@ -1,0 +1,68 @@
+---
+// Visor del CV: una "compilación" con tectonic y, al terminar, el PDF se despliega en la ventana
+import Layout from '../layouts/Layout.astro';
+import Window from '../components/Window.astro';
+import Prompt from '../components/Prompt.astro';
+import { homePath } from '../i18n';
+
+const pdf = `${import.meta.env.BASE_URL}cv/Francisco-Barbero-cv-es.pdf`;
+---
+
+<Layout
+  lang="es"
+  title="CV · Francisco"
+  description="Currículum de Francisco Barbero Vázquez, programador junior: desarrollo y QA Automation."
+  alternate="/en/"
+>
+  <section class="space-y-3">
+    <a href={homePath('es')} class="inline-block text-sm text-subtle hover:text-text">
+      ← volver al inicio
+    </a>
+    <Window title="cv">
+      <Prompt cmd="tectonic tools/cv/cv-es.tex" typing />
+      <ul class="cv-log space-y-0.5 text-xs text-subtle">
+        <li class="cv-s cv-s1">note: Running TeX ...</li>
+        <li class="cv-s cv-s2">note: Running xdvipdfmx ...</li>
+        <li class="cv-s cv-s3">
+          note: Writing <span class="text-text">Francisco-Barbero-cv-es.pdf</span>
+        </li>
+        <li class="cv-s cv-s4 text-green">✔ compilado</li>
+      </ul>
+
+      <h1 class="cv-s cv-s4 mt-5 text-3xl font-bold text-text sm:text-4xl">Currículum</h1>
+      <p class="cv-s cv-s4 mt-2 text-subtle">
+        Escrito en LaTeX. La versión web no incluye teléfono ni email; si lo necesitas, escríbeme
+        por LinkedIn.
+      </p>
+      <p class="cv-s cv-s4 mt-4 flex flex-wrap gap-3 text-sm">
+        <a
+          class="rounded bg-mauve px-3 py-1.5 font-bold text-base hover:opacity-90"
+          href={pdf}
+          download
+        >
+          ↓ descargar PDF
+        </a>
+        <a class="rounded bg-overlay px-3 py-1.5 text-text hover:text-mauve" href={pdf}>
+          abrir en pestaña nueva
+        </a>
+      </p>
+
+      <div class="cv-doc mt-6 overflow-hidden rounded-lg border border-overlay bg-white">
+        <object
+          data={`${pdf}#view=FitH`}
+          type="application/pdf"
+          class="block h-[75vh] w-full"
+          title="Vista previa del CV en PDF"
+        >
+          <p class="p-6 text-sm text-base">
+            Tu navegador no muestra PDF incrustados.
+            <a class="underline" href={pdf}>
+              Ábrelo o descárgalo aquí
+            </a>
+            .
+          </p>
+        </object>
+      </div>
+    </Window>
+  </section>
+</Layout>

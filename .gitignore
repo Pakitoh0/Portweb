@@ -103,3 +103,7 @@ Thumbs.db
 desktop.ini
 .directory
 .Trash-*
+
+# ── CV: versión con datos personales (se genera con tools/cv/build.sh privado) ─────
+tools/cv/privado/
+tools/cv/datos.tex

@@ -1,0 +1,114 @@
+% CV en español. Compilar: tectonic tools/cv/cv-es.tex
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[margin=1.9cm,top=1.3cm,bottom=1.2cm]{geometry}
+\usepackage{microtype,enumitem,titlesec,xcolor,needspace}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{acento}{HTML}{1F4E79}
+% datos.tex lo genera tools/cv/build.sh: vacío en la versión pública, con los datos de .env en la privada
+\InputIfFileExists{datos.tex}{}{\newcommand{\cvcontacto}{}\newcommand{\cvextra}{}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries\color{acento}}{}{0pt}{}[\vspace{-0.6em}\color{acento}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+% \entrada{titulo}{lugar}{descripcion}{fechas}
+% \proyecto{nombre}{contexto}{stack}
+\newcommand{\proyecto}[3]{\needspace{4\baselineskip}\vspace{3pt}\textbf{#1} --- #2 \textbar{} {\small\textit{#3}}\par\vspace{-3pt}}
+
+\newcommand{\entrada}[4]{%
+  \textbf{#1} \hfill #2\\
+  {\small #3} \hfill {\small\textit{#4}}\par\vspace{2pt}}
+
+\begin{document}
+
+{\LARGE\bfseries Francisco Rafael Barbero Vázquez}\\[3pt]
+Málaga, España \quad|\quad
+\href{https://www.linkedin.com/in/francisco-barbero-b86a142a0/}{LinkedIn} \quad|\quad
+\href{https://github.com/Pakitoh0}{GitHub}\cvcontacto
+
+\section{Perfil profesional}
+Desarrollador de software junior, titulado en Desarrollo de Aplicaciones Multiplataforma (DAM) y estudiante de Ingeniería del Software en la Universidad de Málaga. Cuento con experiencia en desarrollo de aplicaciones, automatización de pruebas y resolución de incidencias en entornos ágiles. Complemento mi formación con proyectos propios y participación en hackatones, con especial interés en el desarrollo de software y la innovación tecnológica.
+
+\section{Educación}
+\entrada{Universidad de Málaga (UMA), ETSI Informática}{Málaga}{Grado en Ingeniería del Software (Plan 2023)}{2025 -- actualidad}
+\entrada{CES Lope de Vega}{Córdoba}{Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)}{2023 -- 2025}
+\vspace{-3pt}
+\begin{itemize}
+  \item Proyecto final de ciclo (TFG): Echomap, aplicación móvil con Flutter, backend y base de datos.
+\end{itemize}
+
+\section{Experiencia profesional}
+\entrada{Kamstrup}{Barcelona, España}{Prácticas en Desarrollo y QA Automation}{marzo 2024 -- junio 2024}
+\vspace{-3pt}
+\begin{itemize}
+  \item Resolví incidencias críticas en una aplicación de escritorio en Python que afectaban a la funcionalidad y a la experiencia de usuario.
+  \item Automaticé pruebas end-to-end con Playwright, facilitando la detección temprana de errores en distintos entornos.
+  \item Diseñé y desarrollé la base de un pipeline de testing automatizado, mejorando la eficiencia y la escalabilidad del proceso de QA.
+  \item Trabajé en un equipo ágil (Scrum): resolución de incidencias, revisión del flujo de trabajo y mejora continua.
+\end{itemize}
+
+\section{Proyectos}
+\proyecto{CATACLISMO}{NASA Space Apps 2026, equipo de 4, premio de una empresa colaboradora}{React, TypeScript, MapLibre, FastAPI, TensorFlow}
+\begin{itemize}
+  \item Plataforma de mando para incendios forestales con detecciones de satélite de la NASA (FIRMS) y predicción de propagación con redes neuronales.
+  \item Mi parte: el mapa de mando 2D/3D con 12 escenarios simulados y el preproceso de detecciones MODIS y VIIRS de 2012 a 2026.
+  \item Pipeline de despliegue con 10 módulos en paralelo en GitHub Actions; Lighthouse de 0,37 a 0,93 en rendimiento, con pruebas e2e en Playwright.
+\end{itemize}
+\proyecto{VITA}{hackathon de Talent Land}{React, Three.js, FastAPI, PostgreSQL}
+\begin{itemize}
+  \item Gestión del hogar en un edificio 3D, privada y sin conexión. Mi parte: casi todo el frontend (edificio, chat por voz, uso sin conexión) y el pipeline de despliegue con 11 controles.
+  \item Pruebas de accesibilidad WCAG 2.2 AA con Playwright y axe.
+\end{itemize}
+\proyecto{ClearTrust}{Proof of Aid Hackathon 2026, equipo de 3, finalistas entre 14 equipos}{Solidity, FastAPI, React, TypeScript}
+\begin{itemize}
+  \item Mi parte: panel y componentes de verificación del frontend, y los endpoints FastAPI de descarga autorizada y visibilidad de evidencias.
+\end{itemize}
+\proyecto{mi\_bot}{Malackathon, reto NTT DATA 2026, 8.º de 12 equipos}{Python, Scikit-learn}
+\begin{itemize}
+  \item Sistema que puntúa la veracidad de respuestas de IA y detecta alucinaciones: regresión logística y ExtraTrees con umbrales ajustados por una función de coste que penaliza 4:1 los errores críticos.
+\end{itemize}
+\proyecto{Echomap}{proyecto final de ciclo (TFG, DAM)}{Flutter, Dart, backend y base de datos}
+\begin{itemize}
+  \item Aplicación móvil para localizar audífonos, pensada para personas con pérdida auditiva. Implementé la lógica de localización y definí la arquitectura.
+\end{itemize}
+\proyecto{omatab}{proyecto personal}{Rust, GStreamer, Kotlin, Bash}
+\begin{itemize}
+  \item Convierte una tablet Android en segunda pantalla por USB: latencia mediana de unos 16 ms, reconexión automática y releases con binario, APK y SHA256SUMS.
+\end{itemize}
+\proyecto{Portweb}{este portafolio}{Astro, Tailwind CSS, GitHub Actions, Lighthouse CI}
+\begin{itemize}
+  \item Sitio con pipeline de CI/CD de varios módulos de revisión (pruebas e2e, Lighthouse, enlaces, HTML, seguridad) y despliegue en GitHub Pages.
+\end{itemize}
+\vspace{3pt}\textbf{Otros hackathones} --- Ayuntamiento de Málaga 2026 (mapa de zonas inundables con datos abiertos) y Malackathon 2025 (análisis de datos con IA)\par
+
+\section{Competencias técnicas}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Lenguajes:} Python, Java, C\#, JavaScript, Dart, SQL
+  \item \textbf{Testing y QA:} Playwright, QA Automation, pruebas end-to-end, Lighthouse CI, JUnit 5, Mockito, SonarQube
+  \item \textbf{Backend:} .NET, Node.js (nivel base), FastAPI, SQLAlchemy
+  \item \textbf{Frontend y móvil:} HTML, CSS, React (nivel base), Astro, Tailwind CSS, Flutter, Android Studio
+  \item \textbf{DevOps y CI/CD:} GitHub Actions, GitLab CI/CD, Jenkins, YAML
+  \item \textbf{Bases de datos:} MariaDB, SQLite, SQL
+  \item \textbf{Herramientas y sistemas:} Git, GitHub, Maven, pnpm, Linux, Windows, Neovim
+  \item \textbf{Metodologías:} Scrum, metodologías ágiles
+  \item \textbf{Desarrollo asistido por IA:} Claude Code, GitHub Copilot
+\end{itemize}
+
+\section{Idiomas}
+\begin{itemize}
+  \item Español: nativo
+  \item Inglés: nivel técnico (lectura y comprensión de documentación)
+\end{itemize}
+
+\section{Información adicional}
+\begin{itemize}
+  \item Perfil que combina desarrollo y QA, con enfoque en calidad de software
+  \item Aprendizaje rápido y adaptación a nuevos stacks y entornos
+  \cvextra
+\end{itemize}
+
+\end{document}
